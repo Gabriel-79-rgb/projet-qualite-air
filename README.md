@@ -1,10 +1,11 @@
-# Projet-qualite-air - Gabriel Goulet
-Ce projet a pour l'analyse de la qualité de l'air en France en 2025 (20 villes)
+# Projet qualité de l'air
+Ce projet a pour objectif d'analyser la qualité de l'air en France en 2025 (20 villes) : ingestion de données, nettoyage, machine learning (régression et k-means) et visualisation.
+(Auteur : Gabriel Goulet)
 
 ## Application
 L'application Streamlit est disponible ici : https://projet-qualite-air-24cznoaguzb2bwhhfab8gk.streamlit.app/
 
-## Architecture :
+## Architecture
 ```
 Open-Meteo (API météo + qualité de l'air)
         │
