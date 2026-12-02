@@ -51,6 +51,18 @@ st.plotly_chart(fig2, use_container_width=True)
 st.caption("Le modèle est entraîné sur janvier-septembre et évalué sur octobre-décembre. "
            "Avant octobre, les prédictions portent sur des données déjà vues à l'entraînement.")
 
+# --- Prédit vs réel ---
+st.subheader("Prédit vs réel (période de test : oct.-déc.)")
+test = preds[preds["date"] >= "2025-10-01"]
+fig_sc = px.scatter(test, x="ozone_moy", y="ozone_pred_rf", opacity=0.4,
+                    labels={"ozone_moy": "Ozone réel (µg/m³)",
+                            "ozone_pred_rf": "Ozone prédit (µg/m³)"})
+m = float(max(test["ozone_moy"].max(), test["ozone_pred_rf"].max()))
+fig_sc.add_shape(type="line", x0=0, y0=0, x1=m, y1=m,
+                 line=dict(color="red", dash="dash"))
+fig_sc.update_layout(height=450)
+st.plotly_chart(fig_sc, use_container_width=True)
+
 # --- Métriques ---
 st.header("3. Performance des modèles")
 c1, c2 = st.columns(2)
