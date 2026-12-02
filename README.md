@@ -4,6 +4,32 @@ Ce projet a pour objectif d'analyser la qualité de l'air en France en 2025 (20 
 ## Application
 L'application Streamlit est disponible ici : https://projet-qualite-air-24cznoaguzb2bwhhfab8gk.streamlit.app/
 
+## Contenu du dépôt
+
+```
+projet-qualite-air/
+├── app.py                              # Application Streamlit (carte, courbes, métriques)
+├── requirements.txt                    # Dépendances de l'application (streamlit, pandas, plotly)
+├── README.md                           # Présentation du projet
+├── donnees/                            # Résultats exportés depuis Databricks
+│   ├── villes_clusters.csv             # Profil de chaque ville et cluster k-means attribué
+│   ├── ozone_predictions.csv           # Ozone journalier réel et prédit (random forest)
+│   ├── metriques_modeles.csv           # RMSE et R² des deux modèles de régression
+│   └── importance_variables.csv        # Importance des variables du random forest
+└── notebooks/                          # Notebooks du projet
+    ├── 01_ingestion_openmeteo.ipynb    # Colab : récupération des données via l'API Open-Meteo
+    ├── 02_nettoyage_databricks.ipynb   # Databricks : couches bronze, silver et gold (Delta)
+    └── 03_ml_databricks.ipynb          # Databricks : régression et k-means, export des CSV
+```
+
+| Élément | Rôle dans le pipeline |
+|---|---|
+| `notebooks/01_ingestion_openmeteo.ipynb` | Ingestion : appels API sur 20 villes, fusion météo + qualité de l'air, export Parquet |
+| `notebooks/02_nettoyage_databricks.ipynb` | Nettoyage : doublons, valeurs aberrantes, variables dérivées, agrégation journalière |
+| `notebooks/03_ml_databricks.ipynb` | Machine learning : régression (linéaire et random forest) et k-means |
+| `donnees/` | Passage des résultats de Databricks vers Streamlit |
+| `app.py` | Visualisation : application déployée sur Streamlit Community Cloud |
+
 ## Architecture
 ```
 Open-Meteo (API météo + qualité de l'air)
