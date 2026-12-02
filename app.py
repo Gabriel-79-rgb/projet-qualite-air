@@ -1,0 +1,64 @@
+import streamlit as st
+import pandas as pd
+import plotly.express as px
+
+st.set_page_config(page_title="Qualité de l'air en France", layout="wide")
+
+@st.cache_data
+def charger():
+    villes = pd.read_csv("donnees/villes_clusters.csv")
+    preds = pd.read_csv("donnees/ozone_predictions.csv", parse_dates=["date"])
+    metriques = pd.read_csv("donnees/metriques_modeles.csv", index_col=0)
+    importance = pd.read_csv("donnees/importance_variables.csv", index_col=0)
+    importance.columns = ["importance"]
+    return villes, preds, metriques, importance
+
+villes, preds, metriques, importance = charger()
+villes["cluster"] = villes["cluster"].astype(str)
+
+st.title("Qualité de l'air en France (2025)")
+st.caption("Données : Open-Meteo (météo + qualité de l'air modélisée CAMS). "
+           "Pipeline : Colab (ingestion) → Databricks (nettoyage, ML) → Streamlit.")
+
+# --- Carte des clusters ---
+st.header("1. Profils de villes (k-means)")
+col1, col2 = st.columns([2, 1])
+
+with col1:
+    fig = px.scatter_mapbox(
+        villes, lat="latitude", lon="longitude", color="cluster",
+        hover_name="ville",
+        hover_data={"temp_moy": ":.1f", "no2_moy": ":.1f", "ozone_moy": ":.1f",
+                    "latitude": False, "longitude": False},
+        zoom=4.5, height=500, size_max=15,
+    )
+    fig.update_traces(marker={"size": 14})
+    fig.update_layout(mapbox_style="open-street-map", margin=dict(l=0, r=0, t=0, b=0))
+    st.plotly_chart(fig, use_container_width=True)
+
+with col2:
+    st.subheader("Moyennes par cluster")
+    cols = ["temp_moy", "vent_moy", "rayonnement_moy", "no2_moy", "pm25_moy", "ozone_moy"]
+    st.dataframe(villes.groupby("cluster")[cols].mean().round(2))
+
+# --- Ozone réel vs prédit ---
+st.header("2. Ozone : réel vs prédit (random forest)")
+ville = st.selectbox("Choisis une ville", sorted(preds["ville"].unique()))
+sub = preds[preds["ville"] == ville].sort_values("date")
+fig2 = px.line(sub, x="date", y=["ozone_moy", "ozone_pred_rf"],
+               labels={"value": "Ozone (µg/m³)", "date": "Date", "variable": "Série"})
+st.plotly_chart(fig2, use_container_width=True)
+st.caption("Le modèle est entraîné sur janvier-septembre et évalué sur octobre-décembre. "
+           "Avant octobre, les prédictions portent sur des données déjà vues à l'entraînement.")
+
+# --- Métriques ---
+st.header("3. Performance des modèles")
+c1, c2 = st.columns(2)
+with c1:
+    st.subheader("RMSE et R² (test : oct.-déc.)")
+    st.dataframe(metriques)
+with c2:
+    st.subheader("Importance des variables")
+    fig3 = px.bar(importance.sort_values("importance"), orientation="h")
+    fig3.update_layout(showlegend=False, xaxis_title="Importance", yaxis_title="")
+    st.plotly_chart(fig3, use_container_width=True)
