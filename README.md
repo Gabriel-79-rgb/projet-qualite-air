@@ -1,4 +1,7 @@
 # Projet qualité de l'air
+
+Auteur : Gabriel Goulet
+
 Ce projet a pour objectif d'analyser la qualité de l'air en France en 2025 (20 villes) : ingestion de données, nettoyage, machine learning (régression et k-means) et visualisation.
 
 ## Application
