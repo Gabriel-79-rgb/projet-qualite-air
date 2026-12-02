@@ -1,5 +1,4 @@
 # Projet qualité de l'air
-
 Auteur : Gabriel Goulet
 
 Ce projet a pour objectif d'analyser la qualité de l'air en France en 2025 (20 villes) : ingestion de données, nettoyage, machine learning (régression et k-means) et visualisation.
@@ -8,7 +7,6 @@ Ce projet a pour objectif d'analyser la qualité de l'air en France en 2025 (20 
 L'application Streamlit est disponible ici : https://projet-qualite-air-24cznoaguzb2bwhhfab8gk.streamlit.app/
 
 ## Contenu du dépôt
-
 ```
 projet-qualite-air/
 ├── app.py                              # Application Streamlit (carte, courbes, métriques)
@@ -60,7 +58,9 @@ GitHub (dossier donnees/)
         ▼
 Streamlit Community Cloud : application web
 ```
+
 ## Résultats clés
 random forest RMSE 8,34 / R² 0,713 contre 11,39 / 0,465 pour la régression linéaire ; k-means avec k=4 (silhouette ≈ 0,36), Grenoble isolée à cause du vent très faible.
+
 ## Limites
 Données modélisées (CAMS) et non mesurées par des stations, une seule année, test limité à octobre-décembre (pas de pics estivaux), silhouette moyenne donc clusters peu nets, importance du CO à interpréter comme indicateur et non comme cause.
