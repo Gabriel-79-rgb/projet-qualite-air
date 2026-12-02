@@ -13,9 +13,9 @@ L'application Streamlit est disponible ici : https://projet-qualite-air-24cznoag
 projet-qualite-air/
 ├── app.py                              # Application Streamlit (carte, courbes, métriques)
 ├── requirements.txt                    # Dépendances de l'application (streamlit, pandas, plotly)
-├── qualite_air_france_2025.parquet     # Données brutes issues de l'ingestion Collab (175 200 lignes)
 ├── README.md                           # Présentation du projet
 ├── donnees/                            # Résultats exportés depuis Databricks
+│   ├── qualite_air_france_2025.parquet # Données brutes issues de l'ingestion Colab (175 200 lignes)
 │   ├── villes_clusters.csv             # Profil de chaque ville et cluster k-means attribué
 │   ├── ozone_predictions.csv           # Ozone journalier réel et prédit (random forest)
 │   ├── metriques_modeles.csv           # RMSE et R² des deux modèles de régression
