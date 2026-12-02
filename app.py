@@ -41,6 +41,20 @@ with col2:
     cols = ["temp_moy", "vent_moy", "rayonnement_moy", "no2_moy", "pm25_moy", "ozone_moy"]
     st.dataframe(villes.groupby("cluster")[cols].mean().round(2))
 
+# --- Nuage de points des clusters ---
+st.subheader("Clusters en deux dimensions")
+variables = ["temp_moy", "vent_moy", "rayonnement_moy", "no2_moy", "pm25_moy", "ozone_moy"]
+c1, c2 = st.columns(2)
+x_var = c1.selectbox("Axe X", variables, index=3)
+y_var = c2.selectbox("Axe Y", variables, index=5)
+fig_km = px.scatter(villes, x=x_var, y=y_var, color="cluster", text="ville",
+                    hover_name="ville")
+fig_km.update_traces(marker={"size": 12}, textposition="top center")
+fig_km.update_layout(height=500)
+st.plotly_chart(fig_km, use_container_width=True)
+st.caption("Le k-means a été calculé sur les six variables normalisées : "
+           "une projection en deux variables ne montre qu'une partie de la séparation.")
+
 # --- Ozone réel vs prédit ---
 st.header("2. Ozone : réel vs prédit (random forest)")
 ville = st.selectbox("Choisis une ville", sorted(preds["ville"].unique()))
