@@ -10,6 +10,7 @@ L'application Streamlit est disponible ici : https://projet-qualite-air-24cznoag
 projet-qualite-air/
 ├── app.py                              # Application Streamlit (carte, courbes, métriques)
 ├── requirements.txt                    # Dépendances de l'application (streamlit, pandas, plotly)
+├── qualite_air_france_2025.parquet     # Données brutes issues de l'ingestion Collab (175 200 lignes)
 ├── README.md                           # Présentation du projet
 ├── donnees/                            # Résultats exportés depuis Databricks
 │   ├── villes_clusters.csv             # Profil de chaque ville et cluster k-means attribué
@@ -25,6 +26,7 @@ projet-qualite-air/
 | Élément | Rôle dans le pipeline |
 |---|---|
 | `notebooks/01_ingestion_openmeteo.ipynb` | Ingestion : appels API sur 20 villes, fusion météo + qualité de l'air, export Parquet |
+| `donnees/qualite_air_france_2025.parquet` | Données brutes produites par Colab, chargées ensuite dans Databricks |
 | `notebooks/02_nettoyage_databricks.ipynb` | Nettoyage : doublons, valeurs aberrantes, variables dérivées, agrégation journalière |
 | `notebooks/03_ml_databricks.ipynb` | Machine learning : régression (linéaire et random forest) et k-means |
 | `donnees/` | Passage des résultats de Databricks vers Streamlit |
