@@ -25,15 +25,15 @@ st.header("1. Profils de villes (k-means)")
 col1, col2 = st.columns([2, 1])
 
 with col1:
-    fig = px.scatter_mapbox(
+    fig = px.scatter_map(
         villes, lat="latitude", lon="longitude", color="cluster",
         hover_name="ville",
         hover_data={"temp_moy": ":.1f", "no2_moy": ":.1f", "ozone_moy": ":.1f",
                     "latitude": False, "longitude": False},
-        zoom=4.5, height=500, size_max=15,
+        zoom=4.5, height=500,
     )
     fig.update_traces(marker={"size": 14})
-    fig.update_layout(mapbox_style="open-street-map", margin=dict(l=0, r=0, t=0, b=0))
+    fig.update_layout(map_style="open-street-map", margin=dict(l=0, r=0, t=0, b=0))
     st.plotly_chart(fig, use_container_width=True)
 
 with col2:
