@@ -60,7 +60,12 @@ Streamlit Community Cloud : application web
 ```
 
 ## Résultats clés
-random forest RMSE 8,34 / R² 0,713 contre 11,39 / 0,465 pour la régression linéaire ; k-means avec k=4 (silhouette ≈ 0,36), Grenoble isolée à cause du vent très faible.
+- **Régression de l'ozone** : random forest (RMSE 8,34 ; R² 0,713) contre régression linéaire (RMSE 11,39 ; R² 0,465).
+- **K-means** : k=4 (silhouette ≈ 0,36). Grenoble est isolée à cause du vent très faible.
 
 ## Limites
-Données modélisées (CAMS) et non mesurées par des stations, une seule année, test limité à octobre-décembre (pas de pics estivaux), silhouette moyenne donc clusters peu nets, importance du CO à interpréter comme indicateur et non comme cause.
+- Données modélisées (CAMS) et non mesurées par des stations.
+- Une seule année de données.
+- Test limité à octobre-décembre : les pics d'ozone estivaux ne sont pas évalués.
+- Silhouette moyenne : les clusters sont peu nets.
+- L'importance du CO est à interpréter comme un indicateur et non comme une cause.
